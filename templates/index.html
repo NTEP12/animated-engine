@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="frame">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="eyebrow">League of Legends</span>
+      <h1 class="wordmark">LP Tracker</h1>
+    </div>
+    <div class="identity" id="identity">
+      <span class="summoner-name" id="summonerName"></span>
+      <span class="summoner-level" id="summonerLevel"></span>
+    </div>
+    <div class="status-pill" id="statusPill" data-state="connecting">
+      <span class="status-dot"></span>
+      <span id="statusText">Connecting</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" data-sign="neutral">
+      <div class="hero-frame">
+        <svg class="corner corner-tl" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 19V7L7 1H19"/></svg>
+        <svg class="corner corner-br" viewBox="0 0 20 20" aria-hidden="true"><path d="M19 1V13L13 19H1"/></svg>
+        <span class="hero-label">Net LP &middot; Solo/Duo</span>
+        <div class="hero-value" id="netLp">&mdash;</div>
+        <div class="hero-rank" id="rankDisplay">Waiting for League Client&hellip;</div>
+      </div>
+    </section>
+
+    <section class="stat-row">
+      <div class="stat-card">
+        <span class="stat-label">Wins</span>
+        <span class="stat-value" id="wins">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Losses</span>
+        <span class="stat-value" id="losses">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Win rate</span>
+        <span class="stat-value" id="winRate">&mdash;</span>
+      </div>
+    </section>
+
+    <section class="stat-row single">
+      <div class="stat-card wide">
+        <div class="wide-inner">
+          <span class="stat-label">Hours played</span>
+          <span class="stat-value" id="hoursPlayed">&mdash;</span>
+        </div>
+        <span class="stat-sub">across all queues, since tracking began</span>
+      </div>
+    </section>
+
+    <section class="log">
+      <h2 class="section-title">Recent ranked games</h2>
+      <div id="logList" class="log-list">
+        <p class="log-empty" id="logEmpty">No ranked games tracked yet. Results will appear here once you finish a Solo/Duo game.</p>
+      </div>
+    </section>
+    <section class="presence">
+      <h2 class="section-title">Presence</h2>
+      <div class="presence-card">
+        <div class="presence-row">
+          <div class="presence-label">
+            <span class="stat-label">Appear offline to friends</span>
+            <span class="stat-sub">Uses the client's own chat API &mdash; not foolproof.</span>
+          </div>
+          <button class="toggle" id="offlineToggle" role="switch" aria-checked="false" disabled>
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+        <div class="presence-row status-row">
+          <input type="text" id="statusInput" class="text-input" placeholder="Custom status message" maxlength="60" disabled>
+          <button class="btn" id="statusSaveBtn" disabled>Save</button>
+        </div>
+        <p class="feedback" id="presenceFeedback"></p>
+      </div>
+    </section>
+
+    <section class="background">
+      <div class="section-title-row">
+        <h2 class="section-title">Profile background</h2>
+        <button class="btn ghost" id="randomBgBtn" disabled>Random</button>
+      </div>
+      <input type="text" id="skinFilter" class="text-input" placeholder="Filter by champion or skin name&hellip;" disabled>
+      <div class="skin-grid" id="skinGrid">
+        <p class="log-empty" id="skinEmpty">Connect the League client to load your owned skins.</p>
+      </div>
+      <p class="feedback" id="backgroundFeedback"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="trackingSince"></span>
+  </footer>
+
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

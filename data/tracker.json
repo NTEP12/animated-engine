@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "summoner_name": "\u6743\u529b\u610f\u5fd7#CN1",
+    "summoner_level": 40,
+    "summoner_id": 4046533611677472
+  },
+  "baseline": {
+    "established": true,
+    "tier": "EMERALD",
+    "division": "IV",
+    "lp": 5,
+    "wins": 38,
+    "losses": 34,
+    "rank_value": 2005
+  },
+  "current": {
+    "tier": "EMERALD",
+    "division": "IV",
+    "lp": 5,
+    "wins": 38,
+    "losses": 34,
+    "rank_value": 2005
+  },
+  "totals": {
+    "net_lp": 0,
+    "wins": 34,
+    "losses": 27,
+    "seconds_played": 3047
+  },
+  "last_processed_game_id": 7934207959,
+  "recent_games": [],
+  "tracking_since": "2026-07-29T23:46:15.042705+00:00"
+}
